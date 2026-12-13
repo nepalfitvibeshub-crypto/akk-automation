@@ -1,0 +1,56 @@
+name: Daily Kinetix Fitness Post
+
+on:
+  schedule:
+    - cron: '15 13 * * *' # 19:00 Asia/Kathmandu (UTC+5:45)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-kinetix-post
+  cancel-in-progress: false
+
+jobs:
+  create-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pillow requests
+
+      - name: Generate today's infographic and caption
+        run: python src/daily_post.py
+
+      - name: Publish to Facebook and Instagram
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
+        run: python src/publish_meta.py
+
+      - name: Save generated post assets
+        if: always()
+        run: |
+          mkdir -p archive
+          cp -f output/latest.png archive/$(date -u +'%Y-%m-%d')-kinetix.png 2>/dev/null || true
+          cp -f output/latest.txt archive/$(date -u +'%Y-%m-%d')-caption.txt 2>/dev/null || true
+
+      - name: Commit generated post archive
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add archive
+          git diff --cached --quiet || git commit -m "Archive daily Kinetix post"
+          git push
