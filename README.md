@@ -4,11 +4,11 @@ This repository creates a daily 4:5 fitness infographic with Pillow and publishe
 
 ## Required GitHub Actions secrets
 
-- `META_PAGE_ID`: Facebook Page ID
-- `META_PAGE_ACCESS_TOKEN`: Page access token with the required publishing permissions
-- `META_IG_USER_ID`: Instagram Professional account ID linked to that Page
-
 Optional repository variable: `META_GRAPH_VERSION` (defaults to `v23.0`).
+
+The Facebook Page ID and Instagram account ID are already configured in the workflow. Only add this secret:
+
+- `META_PAGE_ACCESS_TOKEN`: Page access token with the required publishing permissions
 
 The workflow runs daily at 13:15 UTC (19:00 Nepal time). You can also run it manually from Actions.
 
