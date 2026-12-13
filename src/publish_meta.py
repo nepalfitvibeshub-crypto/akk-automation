@@ -2,16 +2,14 @@ import os, sys, time
 from pathlib import Path
 import requests
 
-PAGE_ID = os.environ.get("META_PAGE_ID", "").strip()
+PAGE_ID = os.environ.get("META_PAGE_ID", "214975035025479").strip()
 PAGE_TOKEN = os.environ.get("META_PAGE_ACCESS_TOKEN", "").strip()
-IG_ID = os.environ.get("META_IG_USER_ID", "").strip()
+IG_ID = os.environ.get("META_IG_USER_ID", "17841464135838576").strip()
 VERSION = os.environ.get("META_GRAPH_VERSION", "v23.0").strip() or "v23.0"
 GRAPH = f"https://graph.facebook.com/{VERSION}"
 
 missing = [k for k,v in {
-    "META_PAGE_ID": PAGE_ID,
     "META_PAGE_ACCESS_TOKEN": PAGE_TOKEN,
-    "META_IG_USER_ID": IG_ID,
 }.items() if not v]
 if missing:
     sys.exit("Missing GitHub Actions secrets: " + ", ".join(missing) + ". Add them in repository Settings > Secrets and variables > Actions.")
