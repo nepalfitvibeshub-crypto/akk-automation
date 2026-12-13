@@ -15,7 +15,7 @@ concurrency:
 jobs:
   create-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -31,6 +31,18 @@ jobs:
       - name: Generate today's infographic and caption
         run: python src/daily_post.py
 
+      - name: Commit image for Meta to fetch
+        run: |
+          mkdir -p archive
+          cp output/latest.png archive/latest.png
+          cp output/latest.png archive/$(date -u +'%Y-%m-%d')-kinetix.png
+          cp output/latest.txt archive/$(date -u +'%Y-%m-%d')-caption.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add archive
+          git diff --cached --quiet || git commit -m "Generate daily Kinetix post assets"
+          git push
+
       - name: Publish to Facebook and Instagram
         env:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
@@ -38,19 +50,3 @@ jobs:
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
         run: python src/publish_meta.py
-
-      - name: Save generated post assets
-        if: always()
-        run: |
-          mkdir -p archive
-          cp -f output/latest.png archive/$(date -u +'%Y-%m-%d')-kinetix.png 2>/dev/null || true
-          cp -f output/latest.txt archive/$(date -u +'%Y-%m-%d')-caption.txt 2>/dev/null || true
-
-      - name: Commit generated post archive
-        if: success()
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add archive
-          git diff --cached --quiet || git commit -m "Archive daily Kinetix post"
-          git push
