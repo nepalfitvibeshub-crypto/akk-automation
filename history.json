@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "date": "2026-12-14",
+  "slot": "motivation",
+  "topic": "motivation shuruat 2026-12-14",
+  "headline": "Pehla din sabse bhaari.",
+  "style": {
+   "palette": "purple_silver",
+   "bg": "grid",
+   "layout": "split_line"
+  },
+  "status": "ready"
+ }
+]
