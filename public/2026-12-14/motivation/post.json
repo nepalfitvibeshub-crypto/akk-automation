@@ -4,9 +4,9 @@
   "status": "ready",
   "issues": [],
   "style": {
-    "palette": "purple_silver",
-    "bg": "grid",
-    "layout": "split_line"
+    "palette": "black_gold",
+    "bg": "diagonal",
+    "layout": "center_frame"
   },
   "slides": [
     "slide1.png"

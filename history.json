@@ -10,5 +10,17 @@
    "layout": "split_line"
   },
   "status": "ready"
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "motivation",
+  "topic": "motivation shuruat 2026-12-14",
+  "headline": "Pehla din sabse bhaari.",
+  "style": {
+   "palette": "black_gold",
+   "bg": "diagonal",
+   "layout": "center_frame"
+  },
+  "status": "ready"
  }
 ]
