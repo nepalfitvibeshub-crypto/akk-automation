@@ -37,3 +37,15 @@ Har post: trend research -> likhna -> fact-check -> design (alag rang/layout) ->
 - `run.py` pipeline, `content.py` Gemini research/likhna/fact-check, `render.py` design engine (10 palettes, 5 backgrounds, kai layouts),
   `imagegen.py` free 3D image (Cloudflare), `post.py` Instagram + Facebook posting, `.github/workflows/daily.yml` schedule.
 - Local test bina keys ke: `python run.py make motivation --mock` (pehle `pip install -r requirements.txt && playwright install chromium`).
+
+
+## Content queue (verified posts, no AI quota needed)
+
+Free Gemini has **no web-search quota** on current models, so research and fact-checking are done in advance and saved here:
+
+- `content/queue/<YYYY-MM-DD>/<slot>.json` (slot = `guide3d`, `practical`, `motivation`)
+- `python run.py make <slot>` uses today's (Nepal date) queued post if it exists. No AI call, so no quota errors and no invented facts.
+- Each file lists its `sources`. Numbers are approximate where marked.
+- If no queued post exists for today, the pipeline asks Gemini for a draft but marks it `needs_review` and **never auto-publishes it**.
+- `guide3d` posts stay `needs_image` until Cloudflare image keys are added (see step 4); they are never published with placeholder images.
+- Refill the queue by asking Claude for the next batch (about every 1-2 weeks).

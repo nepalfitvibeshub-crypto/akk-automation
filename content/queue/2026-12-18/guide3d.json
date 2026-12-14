@@ -1,0 +1,106 @@
+{
+  "topic": "Chest 3 exercises",
+  "muscle": "Chest",
+  "title": "Chest ke 3 best exercise",
+  "subtitle": "Flat, incline aur fly: teeno kyun",
+  "exercises": [
+    {
+      "name": "Flat Dumbbell Press",
+      "sets": "3",
+      "reps": "8-12",
+      "rest": "90s",
+      "reps_label": "REPS",
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        "Front shoulders",
+        "Triceps"
+      ],
+      "good": [
+        "Kandhe peeche aur neeche",
+        "Kohni lagbhag 45 degree",
+        "Control se neeche"
+      ],
+      "bad": [
+        "Kohni bilkul side me",
+        "Kamar bahut uthana",
+        "Jhatke se dabana"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Flat Dumbbell Press. Side view flat bench dumbbell press. Show start and finish positions side by side."
+    },
+    {
+      "name": "Incline Dumbbell Press",
+      "sets": "3",
+      "reps": "8-12",
+      "rest": "90s",
+      "reps_label": "REPS",
+      "primary": [
+        "Upper chest"
+      ],
+      "secondary": [
+        "Front shoulders",
+        "Triceps"
+      ],
+      "good": [
+        "Bench lagbhag 30 degree",
+        "Seena upar rakho",
+        "Upar dumbbell paas laao"
+      ],
+      "bad": [
+        "Bench bahut seedha",
+        "Kandhe aage ghoomna",
+        "Adhoori rep"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Incline Dumbbell Press. Side view incline bench dumbbell press. Show start and finish positions side by side."
+    },
+    {
+      "name": "Cable Fly",
+      "sets": "3",
+      "reps": "12-15",
+      "rest": "60s",
+      "reps_label": "REPS",
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        "Front shoulders"
+      ],
+      "good": [
+        "Kohni halki mudi",
+        "Seena khula, stretch lo",
+        "Dheere wapas"
+      ],
+      "bad": [
+        "Haath bilkul seedhe",
+        "Bahut bhaari weight",
+        "Kandhe aage jhukna"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Cable Fly. Front view standing cable fly. Show start and finish positions side by side."
+    }
+  ],
+  "mistakes": [
+    "Sirf flat bench karna",
+    "Kamar ko zyada arch karna",
+    "Bar ya dumbbell uchhalna",
+    "Kandhe me dard ke saath dabana"
+  ],
+  "cta_line": "Agli workout me kaam aayega. Save karo, dost ko bhejo.",
+  "sources": [],
+  "title_seo": "Chest Ke 3 Best Exercise: Sets, Reps, Sahi Form",
+  "caption_ig": "Chest ke 3 exercise: flat dumbbell press, incline dumbbell press aur cable fly. Flat aur incline dono se chest ke alag hisse train hote hain.\n\nAap Chest ke liye kaun sa exercise sabse zyada karte ho?\n\nSave karo aur kisi dost ko bhejo jise ye kaam aaye. Roz aisi guide ke liye follow karo @abulkalamkinetix.",
+  "caption_fb": "Chest ke 3 exercise: flat dumbbell press, incline dumbbell press aur cable fly. Flat aur incline dono se chest ke alag hisse train hote hain.\n\nAap Chest ke liye kaun sa exercise sabse zyada karte ho?\n\nPost save karo aur gym wale dost ko share karo. Abul Kalam Kinetix par roz 3 kaam ki fitness posts aati hain.",
+  "keywords": [
+    "chest ke best exercise",
+    "chest workout beginner",
+    "incline press form",
+    "cable fly sahi form"
+  ],
+  "hashtags": [
+    "ChestWorkout",
+    "GymBeginner",
+    "DumbbellPress",
+    "FitnessIndia",
+    "AbulKalamKinetix"
+  ]
+}

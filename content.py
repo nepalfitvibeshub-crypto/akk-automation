@@ -39,7 +39,7 @@ def candidates():
     stable = [n for n in names if not any(x in n.lower() for x in ("preview", "exp"))]
     pool = stable or names
     # prefer non-lite first, newest first; lite models have the most generous free quota so keep them as fallback
-    pool.sort(key=lambda n: ("lite" not in n.lower(), _version(n), "latest" in n), reverse=True)
+    pool.sort(key=lambda n: ("lite" in n.lower(), _version(n), "latest" in n), reverse=True)
     return pool
 
 
@@ -105,6 +105,10 @@ def _post(model, body):
 
 def _call(prompt, search=True, temperature=0.8):
     body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": temperature}}
+    # Search grounding has no free quota on current Gemini models; enable only with GEMINI_USE_SEARCH=1.
+    if search and os.environ.get("GEMINI_USE_SEARCH") != "1":
+        search = False
+        STATE["grounded"] = False
     if STATE["cands"] is None:
         STATE["cands"] = candidates()
         print("Gemini candidates:", STATE["cands"][:6])

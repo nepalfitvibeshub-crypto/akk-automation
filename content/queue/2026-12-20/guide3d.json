@@ -1,0 +1,106 @@
+{
+  "topic": "Biceps 3 exercises",
+  "muscle": "Biceps",
+  "title": "Biceps ke 3 best curls",
+  "subtitle": "Alag angle, alag fayda",
+  "exercises": [
+    {
+      "name": "Incline Dumbbell Curl",
+      "sets": "3",
+      "reps": "8-12",
+      "rest": "60-90s",
+      "reps_label": "REPS",
+      "primary": [
+        "Biceps (long head)"
+      ],
+      "secondary": [
+        "Forearms"
+      ],
+      "good": [
+        "Kohni peeche rakho",
+        "Poora stretch lo",
+        "Dheere neeche"
+      ],
+      "bad": [
+        "Kohni aage laana",
+        "Kandhe uthana",
+        "Jhatka"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Incline Dumbbell Curl. Side view on an incline bench. Show start and finish positions side by side."
+    },
+    {
+      "name": "EZ-Bar Curl",
+      "sets": "3",
+      "reps": "8-12",
+      "rest": "60-90s",
+      "reps_label": "REPS",
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        "Forearms",
+        "Brachialis"
+      ],
+      "good": [
+        "Kohni body ke paas",
+        "Kamar seedhi",
+        "Control se neeche"
+      ],
+      "bad": [
+        "Kamar jhulana",
+        "Kohni aage",
+        "Aadhi rep"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: EZ-Bar Curl. Front view standing EZ-bar curl. Show start and finish positions side by side."
+    },
+    {
+      "name": "Hammer Curl",
+      "sets": "3",
+      "reps": "10-12",
+      "rest": "60s",
+      "reps_label": "REPS",
+      "primary": [
+        "Brachialis",
+        "Biceps"
+      ],
+      "secondary": [
+        "Forearms"
+      ],
+      "good": [
+        "Palm andar ki taraf",
+        "Kohni sthir",
+        "Upar squeeze"
+      ],
+      "bad": [
+        "Kalai modna",
+        "Jhatke se uthana",
+        "Kandhe uthana"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Hammer Curl. Front view standing hammer curl. Show start and finish positions side by side."
+    }
+  ],
+  "mistakes": [
+    "Jhatke se curl karna",
+    "Sirf ek tarah ka curl",
+    "Poora neeche na jaana",
+    "Kohni aage laana"
+  ],
+  "cta_line": "Agli workout me kaam aayega. Save karo, dost ko bhejo.",
+  "sources": [],
+  "title_seo": "Biceps Ke 3 Best Exercise: Sets, Reps, Sahi Form",
+  "caption_ig": "Biceps ke 3 curls: incline dumbbell curl, EZ-bar curl aur hammer curl. Alag angle se alag hisse par kaam hota hai.\n\nAap Biceps ke liye kaun sa exercise sabse zyada karte ho?\n\nSave karo aur kisi dost ko bhejo jise ye kaam aaye. Roz aisi guide ke liye follow karo @abulkalamkinetix.",
+  "caption_fb": "Biceps ke 3 curls: incline dumbbell curl, EZ-bar curl aur hammer curl. Alag angle se alag hisse par kaam hota hai.\n\nAap Biceps ke liye kaun sa exercise sabse zyada karte ho?\n\nPost save karo aur gym wale dost ko share karo. Abul Kalam Kinetix par roz 3 kaam ki fitness posts aati hain.",
+  "keywords": [
+    "biceps ke best exercise",
+    "biceps workout beginner",
+    "hammer curl form",
+    "incline curl kya hai"
+  ],
+  "hashtags": [
+    "BicepsWorkout",
+    "ArmWorkout",
+    "GymBeginner",
+    "FitnessIndia",
+    "AbulKalamKinetix"
+  ]
+}

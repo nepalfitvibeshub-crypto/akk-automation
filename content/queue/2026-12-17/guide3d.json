@@ -1,0 +1,109 @@
+{
+  "topic": "Legs 3 exercises",
+  "muscle": "Legs",
+  "title": "Legs day skip mat karo",
+  "subtitle": "3 exercises, poori leg ke liye",
+  "exercises": [
+    {
+      "name": "Squat",
+      "sets": "3",
+      "reps": "6-10",
+      "rest": "120s",
+      "reps_label": "REPS",
+      "primary": [
+        "Quads",
+        "Glutes"
+      ],
+      "secondary": [
+        "Hamstrings",
+        "Core"
+      ],
+      "good": [
+        "Ghutne pairon ki disha me",
+        "Kamar seedhi, seena upar",
+        "Control se neeche"
+      ],
+      "bad": [
+        "Ghutne andar girna",
+        "Edi uthana",
+        "Kamar gol karna"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Squat. Side view barbell or goblet squat. Show start and finish positions side by side."
+    },
+    {
+      "name": "Romanian Deadlift",
+      "sets": "3",
+      "reps": "8-10",
+      "rest": "90-120s",
+      "reps_label": "REPS",
+      "primary": [
+        "Hamstrings",
+        "Glutes"
+      ],
+      "secondary": [
+        "Lower back"
+      ],
+      "good": [
+        "Hip peeche dhakelo",
+        "Bar pair ke paas",
+        "Peeth seedhi"
+      ],
+      "bad": [
+        "Peeth gol karna",
+        "Ghutne bahut modna",
+        "Bar body se door"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Romanian Deadlift. Side view hip hinge with barbell. Show start and finish positions side by side."
+    },
+    {
+      "name": "Walking Lunge",
+      "sets": "3",
+      "reps": "10-12",
+      "rest": "90s",
+      "reps_label": "REPS",
+      "primary": [
+        "Quads",
+        "Glutes"
+      ],
+      "secondary": [
+        "Hamstrings",
+        "Calves"
+      ],
+      "good": [
+        "Lamba kadam",
+        "Agla ghutna pair ke upar",
+        "Seedha khade raho"
+      ],
+      "bad": [
+        "Chhote kadam",
+        "Ghutna andar girna",
+        "Aage jhuk jaana"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Walking Lunge. Side view walking lunge with dumbbells. Show start and finish positions side by side."
+    }
+  ],
+  "mistakes": [
+    "Leg day skip karna",
+    "Bina control ke aadhi squat",
+    "Garam hue bina bhaari weight",
+    "Ghutne andar girne dena"
+  ],
+  "cta_line": "Agli workout me kaam aayega. Save karo, dost ko bhejo.",
+  "sources": [],
+  "title_seo": "Legs Ke 3 Best Exercise: Sets, Reps, Sahi Form",
+  "caption_ig": "Legs ke 3 exercise: squat, Romanian deadlift aur walking lunge. Pehle halke weight par form seekho, phir dheere badhao.\n\nAap Legs ke liye kaun sa exercise sabse zyada karte ho?\n\nSave karo aur kisi dost ko bhejo jise ye kaam aaye. Roz aisi guide ke liye follow karo @abulkalamkinetix.",
+  "caption_fb": "Legs ke 3 exercise: squat, Romanian deadlift aur walking lunge. Pehle halke weight par form seekho, phir dheere badhao.\n\nAap Legs ke liye kaun sa exercise sabse zyada karte ho?\n\nPost save karo aur gym wale dost ko share karo. Abul Kalam Kinetix par roz 3 kaam ki fitness posts aati hain.",
+  "keywords": [
+    "leg day workout",
+    "squat sahi form",
+    "legs ke best exercise",
+    "romanian deadlift form"
+  ],
+  "hashtags": [
+    "LegDay",
+    "SquatForm",
+    "GymBeginner",
+    "FitnessIndia",
+    "AbulKalamKinetix"
+  ]
+}

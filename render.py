@@ -117,7 +117,7 @@ def motivation(p, style):
 .sub{margin-top:36px;font-size:32px;line-height:1.45;color:var(--muted);font-weight:500}
 """.replace("__HEAD__", FONT_STACK).replace("__S__", str(S)).replace("__P__", str(P))
     if lay == "center_frame":
-        css += ".tag,.bar,.q{display:none}.txt{top:150px;text-align:center}.frame{position:absolute;inset:50px 50px 150px 50px;border:4px solid var(--accent);opacity:.55}.txt{left:120px;right:120px}"
+        css += ".tag,.bar,.q{display:none}.txt{top:150px;text-align:center}.frame{position:absolute;inset:90px 50px 150px 50px;border:4px solid var(--accent);opacity:.55}.txt{left:120px;right:120px}"
     elif lay == "split_line":
         css += ".q{display:none}.in{border-left:12px solid var(--accent);padding-left:46px}"
     elif lay == "bands":
@@ -155,13 +155,17 @@ def guide(p, style):
 .big{font-family:__HEAD__;font-size:92px;color:var(--accent);flex:0 0 250px;line-height:1}
 """.replace("__HEAD__", FONT_STACK)
     items = p.get("items", [])
+    dense = len(items) >= 5 or sum(len(i.get("d", "")) for i in items) > 260
+    if dense and lay == "big_numbers":
+        css += (".big{font-size:62px;flex:0 0 190px}.card{padding:12px 24px;margin-bottom:14px;align-items:center}"
+                ".card .rd{font-size:27px!important}.take{bottom:215px}")
     if lay == "myth_fact":
         rows = "".join(
             f'<div class="card"><div class="myth">MYTH: {e(i["myth"])}</div><div class="fact"><b>FACT:</b> {e(i["fact"])}</div></div>'
             for i in items[:4])
     elif lay == "big_numbers":
         rows = "".join(
-            f'<div class="card row"><div class="big">{e(i["h"])}</div><div><div class="rd" style="color:var(--fg);font-size:32px;font-weight:600">{e(i["d"])}</div></div></div>'
+            f'<div class="card row"><div class="big">{e(i["h"])}</div><div><div class="rd" style="color:var(--fg);font-size:32px;font-weight:600;line-height:1.3">{e(i["d"])}</div></div></div>'
             for i in items[:5])
     else:
         rows = "".join(
@@ -191,12 +195,12 @@ EX_CSS = """
 .stat{position:absolute;left:80px;right:80px;top:800px;text-align:center}
 .stat .pill{font-size:34px;color:var(--fg);border-color:var(--fg)}
 .stat .pill i{color:var(--accent);font-style:normal;padding:0 12px}
-.mus{position:absolute;left:80px;right:80px;top:880px;font-size:26px;color:var(--muted);text-align:center;font-weight:600}
+.mus{position:absolute;left:80px;right:80px;top:880px;font-size:27px;color:var(--muted);text-align:center;font-weight:600}
 .cols{position:absolute;left:80px;right:80px;top:940px;display:flex;gap:24px}
 .col{flex:1;background:var(--card);border-radius:18px;padding:20px 24px;min-height:200px}
-.col h3{font-size:28px;letter-spacing:3px;margin-bottom:8px}
+.col h3{font-size:30px;letter-spacing:3px;margin-bottom:8px}
 .good h3{color:var(--accent)}.bad h3{color:#ff4d4d}
-.col li{list-style:none;font-size:24px;line-height:1.3;margin-top:6px;font-weight:500}
+.col li{list-style:none;font-size:27px;line-height:1.25;margin-top:6px;font-weight:600}
 .good li:before{content:"\\2713  ";color:var(--accent);font-weight:800}
 .bad li:before{content:"\\2717  ";color:#ff4d4d;font-weight:800}
 """
@@ -209,7 +213,7 @@ def exercise_slide(ex, idx, total_ex, style, page, total_pages, img_path=None):
     sec = e(", ".join(ex.get("secondary", [])))
     body = (f'<div class="top"><div class="kick">EXERCISE {idx}/{total_ex}</div><div class="name h">{e(ex["name"])}</div></div>'
             + _img_block(img_path, ex["name"])
-            + f'<div class="stat"><span class="pill">{e(ex["sets"])} SETS<i>|</i>{e(ex["reps"])} REPS<i>|</i>{e(ex["rest"])} REST</span></div>'
+            + f'<div class="stat"><span class="pill">{e(ex["sets"])} SETS<i>|</i>{e(ex["reps"])} {e(ex.get("reps_label", "REPS"))}<i>|</i>{e(ex["rest"])} REST</span></div>'
             + f'<div class="mus">Primary: {prim} &nbsp;&bull;&nbsp; Secondary: {sec}</div>'
             + f'<div class="cols"><div class="col good"><h3>GOOD FORM</h3><ul>{good}</ul></div>'
             + f'<div class="col bad"><h3>BAD FORM</h3><ul>{bad}</ul></div></div>')

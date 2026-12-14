@@ -1,0 +1,107 @@
+{
+  "topic": "Core 3 exercises",
+  "muscle": "Core",
+  "title": "Core: plank se aage",
+  "subtitle": "3 exercises, bina jhatke ke",
+  "exercises": [
+    {
+      "name": "Plank",
+      "sets": "3",
+      "reps": "30-45",
+      "rest": "60s",
+      "reps_label": "SEC HOLD",
+      "primary": [
+        "Abs",
+        "Deep core"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Glutes"
+      ],
+      "good": [
+        "Body seedhi line me",
+        "Pet andar kheencho",
+        "Saans chalti rahe"
+      ],
+      "bad": [
+        "Kamar neeche girna",
+        "Hip bahut upar",
+        "Saans rokna"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Plank. Side view forearm plank. Show start and finish positions side by side."
+    },
+    {
+      "name": "Dead Bug",
+      "sets": "3",
+      "reps": "8-10",
+      "rest": "60s",
+      "reps_label": "REPS/SIDE",
+      "primary": [
+        "Deep core"
+      ],
+      "secondary": [
+        "Hip flexors"
+      ],
+      "good": [
+        "Kamar zameen se chipki",
+        "Dheere haath-pair",
+        "Saans bahar"
+      ],
+      "bad": [
+        "Kamar uthana",
+        "Jaldi jaldi",
+        "Pair bahut neeche"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Dead Bug. Top view lying on back, opposite arm and leg extended. Show start and finish positions side by side."
+    },
+    {
+      "name": "Hanging Knee Raise",
+      "sets": "3",
+      "reps": "8-12",
+      "rest": "60-90s",
+      "reps_label": "REPS",
+      "primary": [
+        "Lower abs",
+        "Hip flexors"
+      ],
+      "secondary": [
+        "Grip"
+      ],
+      "good": [
+        "Kandhe active",
+        "Dheere ghutne uthao",
+        "Kamar thodi gol"
+      ],
+      "bad": [
+        "Jhoolna",
+        "Jhatke se",
+        "Sirf pair hilana"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Hanging Knee Raise. Side view hanging from a bar. Show start and finish positions side by side."
+    }
+  ],
+  "mistakes": [
+    "Sirf crunches karna",
+    "Kamar neeche girne dena",
+    "Saans rokna",
+    "Jhatke se reps"
+  ],
+  "cta_line": "Agli workout me kaam aayega. Save karo, dost ko bhejo.",
+  "sources": [],
+  "title_seo": "Core Ke 3 Best Exercise: Sets, Reps, Sahi Form",
+  "caption_ig": "Core ke 3 exercise: plank, dead bug aur hanging knee raise. Sirf crunches se aage badho, bina jhatke ke.\n\nAap Core ke liye kaun sa exercise sabse zyada karte ho?\n\nSave karo aur kisi dost ko bhejo jise ye kaam aaye. Roz aisi guide ke liye follow karo @abulkalamkinetix.",
+  "caption_fb": "Core ke 3 exercise: plank, dead bug aur hanging knee raise. Sirf crunches se aage badho, bina jhatke ke.\n\nAap Core ke liye kaun sa exercise sabse zyada karte ho?\n\nPost save karo aur gym wale dost ko share karo. Abul Kalam Kinetix par roz 3 kaam ki fitness posts aati hain.",
+  "keywords": [
+    "core workout beginner",
+    "plank sahi tareeka",
+    "dead bug exercise",
+    "abs ke best exercise"
+  ],
+  "hashtags": [
+    "CoreWorkout",
+    "PlankWorkout",
+    "AbsWorkout",
+    "GymBeginner",
+    "AbulKalamKinetix"
+  ]
+}

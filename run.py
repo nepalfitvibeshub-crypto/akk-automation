@@ -20,7 +20,7 @@ NPT = dt.timezone(dt.timedelta(hours=5, minutes=45))
 
 
 def today():
-    return dt.datetime.now(NPT).strftime("%Y-%m-%d")
+    return os.environ.get("AKK_DATE") or dt.datetime.now(NPT).strftime("%Y-%m-%d")
 
 
 def load_history():
@@ -71,14 +71,19 @@ def make(slot, mock=False):
     out = ROOT / "public" / d / slot
     out.mkdir(parents=True, exist_ok=True)
     status, issues = "ready", []
+    queued = ROOT / "content" / "queue" / d / f"{slot}.json"
     if mock:
         post = json.loads(json.dumps(MOCK[slot]))
+    elif queued.exists():
+        # Pre-researched and fact-checked post: no AI call needed.
+        post = json.loads(queued.read_text(encoding="utf-8"))
+        print("using queued post:", queued.relative_to(ROOT))
     else:
+        print("no queued post for", d, slot, "-> AI draft (held for review)")
         import content
         post = content.make_post(slot, hist, d)
         ok, issues, post = content.review(slot, post)
-        if not ok:
-            status = "needs_review"
+        status = "needs_review"  # an AI draft is never published without a human look
         if not content.STATE["grounded"]:
             status = "needs_review"
             issues = list(issues) + ["Web search quota unavailable: facts and trend were NOT verified online. Check before posting."]

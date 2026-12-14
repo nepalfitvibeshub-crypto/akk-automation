@@ -1,0 +1,107 @@
+{
+  "topic": "Back 3 exercises",
+  "muscle": "Back",
+  "title": "Back chaudi kaise banaye?",
+  "subtitle": "3 exercises, jinme form sabse zaroori",
+  "exercises": [
+    {
+      "name": "Lat Pulldown",
+      "sets": "3",
+      "reps": "8-12",
+      "rest": "90s",
+      "reps_label": "REPS",
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        "Biceps",
+        "Rear delts"
+      ],
+      "good": [
+        "Seena upar, kandhe neeche",
+        "Kohni se kheencho",
+        "Bar collarbone tak"
+      ],
+      "bad": [
+        "Peeche zyada jhukna",
+        "Kandhe kaan tak",
+        "Jhatke se kheenchna"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Lat Pulldown. Front view at a lat pulldown machine. Show start and finish positions side by side."
+    },
+    {
+      "name": "One-Arm Dumbbell Row",
+      "sets": "3",
+      "reps": "8-12",
+      "rest": "90s",
+      "reps_label": "REPS",
+      "primary": [
+        "Lats",
+        "Mid back"
+      ],
+      "secondary": [
+        "Biceps"
+      ],
+      "good": [
+        "Kamar seedhi rakho",
+        "Kohni kamar ki taraf",
+        "Upar ek pal ruko"
+      ],
+      "bad": [
+        "Kamar ghumana",
+        "Weight jhatke se uthana",
+        "Aadhi range"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: One-Arm Dumbbell Row. Side view, one hand and knee on a bench. Show start and finish positions side by side."
+    },
+    {
+      "name": "Seated Cable Row",
+      "sets": "3",
+      "reps": "10-12",
+      "rest": "90s",
+      "reps_label": "REPS",
+      "primary": [
+        "Mid back",
+        "Lats"
+      ],
+      "secondary": [
+        "Biceps"
+      ],
+      "good": [
+        "Seena khula rakho",
+        "Shoulder blades paas laao",
+        "Dheere wapas jao"
+      ],
+      "bad": [
+        "Aage-peeche jhulna",
+        "Kandhe kaan tak",
+        "Kamar gol karna"
+      ],
+      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Seated Cable Row. Side view at a seated cable row. Show start and finish positions side by side."
+    }
+  ],
+  "mistakes": [
+    "Sirf biceps se kheenchna",
+    "Jhatke se reps",
+    "Sirf vertical pulls karna",
+    "Kamar gol karna"
+  ],
+  "cta_line": "Agli workout me kaam aayega. Save karo, dost ko bhejo.",
+  "sources": [],
+  "title_seo": "Back Ke 3 Best Exercise: Sets, Reps, Sahi Form",
+  "caption_ig": "Back ke 3 exercise: lat pulldown, one-arm dumbbell row aur seated cable row. Ek vertical aur do horizontal pulling movement lagbhag poori back ko cover kar dete hain.\n\nAap Back ke liye kaun sa exercise sabse zyada karte ho?\n\nSave karo aur kisi dost ko bhejo jise ye kaam aaye. Roz aisi guide ke liye follow karo @abulkalamkinetix.",
+  "caption_fb": "Back ke 3 exercise: lat pulldown, one-arm dumbbell row aur seated cable row. Ek vertical aur do horizontal pulling movement lagbhag poori back ko cover kar dete hain.\n\nAap Back ke liye kaun sa exercise sabse zyada karte ho?\n\nPost save karo aur gym wale dost ko share karo. Abul Kalam Kinetix par roz 3 kaam ki fitness posts aati hain.",
+  "keywords": [
+    "back chaudi kaise kare",
+    "back workout beginner",
+    "lat pulldown sahi form",
+    "dumbbell row form"
+  ],
+  "hashtags": [
+    "BackWorkout",
+    "LatPulldown",
+    "GymBeginner",
+    "FitnessIndia",
+    "AbulKalamKinetix"
+  ]
+}
