@@ -79,6 +79,9 @@ def make(slot, mock=False):
         ok, issues, post = content.review(slot, post)
         if not ok:
             status = "needs_review"
+        if not content.STATE["grounded"]:
+            status = "needs_review"
+            issues = list(issues) + ["Web search quota unavailable: facts and trend were NOT verified online. Check before posting."]
     style = pick_style(slot, hist, seed=d + slot)
     if slot == "practical":
         style["layout"] = post.get("layout", style["layout"]) if post.get("layout") in render.GUIDE_LAYOUTS else style["layout"]

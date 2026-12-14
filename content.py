@@ -19,11 +19,10 @@ def _version(name):
     return float(m.group(1)) if m else 0.0
 
 
-def pick_model(force=False):
-    """Google retires model names over time, so ask the API which Flash models this key can use and take
-    the newest stable one. Set the GEMINI_MODEL variable to pin a specific model instead."""
-    if _resolved["model"] and not force:
-        return _resolved["model"]
+def candidates():
+    """Flash models this key can use, newest stable first (or only the pinned GEMINI_MODEL)."""
+    if MODEL:
+        return [MODEL]
     r = requests.get(BASE + "/models", params={"key": os.environ["GEMINI_API_KEY"], "pageSize": 200}, timeout=60)
     r.raise_for_status()
     names = []
@@ -32,17 +31,19 @@ def pick_model(force=False):
         if "generateContent" not in m.get("supportedGenerationMethods", []):
             continue
         low = n.lower()
-        if "flash" not in low or any(x in low for x in ("lite", "image", "tts", "live", "audio", "thinking", "robotics", "embedding", "8b")):
+        if "flash" not in low or any(x in low for x in ("image", "tts", "live", "audio", "thinking", "robotics", "embedding", "8b")):
             continue
         names.append(n)
     if not names:
         raise RuntimeError("No Gemini Flash model available for this key")
     stable = [n for n in names if not any(x in n.lower() for x in ("preview", "exp"))]
     pool = stable or names
-    pool.sort(key=lambda n: (_version(n), "latest" in n), reverse=True)
-    _resolved["model"] = pool[0]
-    print("Gemini model:", pool[0], "| other options:", pool[1:4])
-    return pool[0]
+    # prefer non-lite first, newest first; lite models have the most generous free quota so keep them as fallback
+    pool.sort(key=lambda n: ("lite" not in n.lower(), _version(n), "latest" in n), reverse=True)
+    return pool
+
+
+STATE = {"cands": None, "grounded": True}
 
 
 BRAND_RULES = """
@@ -98,19 +99,38 @@ Also add to the same JSON these keys:
 Return ONLY valid JSON, no markdown fences, no commentary."""
 
 
+def _post(model, body):
+    return requests.post(URL.format(m=model), params={"key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=180)
+
+
 def _call(prompt, search=True, temperature=0.8):
-    key = os.environ["GEMINI_API_KEY"]
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": temperature}}
-    if search:
-        body["tools"] = [{"google_search": {}}]
-    r = requests.post(URL.format(m=pick_model()), params={"key": key}, json=body, timeout=180)
-    if r.status_code == 404:  # model name retired: re-discover once
-        r = requests.post(URL.format(m=pick_model(force=True)), params={"key": key}, json=body, timeout=180)
-    if r.status_code >= 400:
-        raise RuntimeError(f"Gemini API {r.status_code}: {r.text[:600]}")
-    parts = r.json()["candidates"][0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts)
+    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": temperature}}
+    if STATE["cands"] is None:
+        STATE["cands"] = candidates()
+        print("Gemini candidates:", STATE["cands"][:6])
+    last = None
+    for use_search in ([True, False] if search else [False]):
+        b = dict(body)
+        if use_search:
+            b["tools"] = [{"google_search": {}}]
+        for model in list(STATE["cands"]):
+            r = _post(model, b)
+            if r.status_code in (404, 429, 503, 500):
+                last = f"{model}: {r.status_code} {r.text[:200]}"
+                print("skip model:", last.replace("\n", " ")[:200])
+                continue
+            if r.status_code >= 400:
+                last = f"{model}: {r.status_code} {r.text[:300]}"
+                if use_search and r.status_code in (400, 403):
+                    break  # search grounding not allowed here: try without
+                raise RuntimeError("Gemini API " + last)
+            if search and not use_search:
+                STATE["grounded"] = False
+                print("WARNING: web search unavailable, post will be held for review")
+            print("Gemini model used:", model, "| search:", use_search)
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            return "".join(p.get("text", "") for p in parts)
+    raise RuntimeError("Gemini: all models failed. Last: " + str(last))
 
 
 def _json(text):
