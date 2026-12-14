@@ -8,8 +8,42 @@ import os
 import re
 import requests
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-URL = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+MODEL = os.environ.get("GEMINI_MODEL", "").strip()
+BASE = "https://generativelanguage.googleapis.com/v1beta"
+URL = BASE + "/models/{m}:generateContent"
+_resolved = {"model": MODEL}
+
+
+def _version(name):
+    m = re.search(r"gemini-(\d+(?:\.\d+)?)", name)
+    return float(m.group(1)) if m else 0.0
+
+
+def pick_model(force=False):
+    """Google retires model names over time, so ask the API which Flash models this key can use and take
+    the newest stable one. Set the GEMINI_MODEL variable to pin a specific model instead."""
+    if _resolved["model"] and not force:
+        return _resolved["model"]
+    r = requests.get(BASE + "/models", params={"key": os.environ["GEMINI_API_KEY"], "pageSize": 200}, timeout=60)
+    r.raise_for_status()
+    names = []
+    for m in r.json().get("models", []):
+        n = m["name"].split("/", 1)[-1]
+        if "generateContent" not in m.get("supportedGenerationMethods", []):
+            continue
+        low = n.lower()
+        if "flash" not in low or any(x in low for x in ("lite", "image", "tts", "live", "audio", "thinking", "robotics", "embedding", "8b")):
+            continue
+        names.append(n)
+    if not names:
+        raise RuntimeError("No Gemini Flash model available for this key")
+    stable = [n for n in names if not any(x in n.lower() for x in ("preview", "exp"))]
+    pool = stable or names
+    pool.sort(key=lambda n: (_version(n), "latest" in n), reverse=True)
+    _resolved["model"] = pool[0]
+    print("Gemini model:", pool[0], "| other options:", pool[1:4])
+    return pool[0]
+
 
 BRAND_RULES = """
 You write for ABUL KALAM KINETIX, a fitness education page for Hindi-speaking audiences in
@@ -70,8 +104,11 @@ def _call(prompt, search=True, temperature=0.8):
             "generationConfig": {"temperature": temperature}}
     if search:
         body["tools"] = [{"google_search": {}}]
-    r = requests.post(URL.format(m=MODEL), params={"key": key}, json=body, timeout=180)
-    r.raise_for_status()
+    r = requests.post(URL.format(m=pick_model()), params={"key": key}, json=body, timeout=180)
+    if r.status_code == 404:  # model name retired: re-discover once
+        r = requests.post(URL.format(m=pick_model(force=True)), params={"key": key}, json=body, timeout=180)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Gemini API {r.status_code}: {r.text[:600]}")
     parts = r.json()["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in parts)
 
