@@ -34,5 +34,18 @@
    "layout": "cover"
   },
   "status": "needs_image"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "practical",
+  "topic": "cheap protein foods",
+  "headline": "Sasta protein: asli numbers",
+  "style": {
+   "palette": "navy_orange",
+   "bg": "rings",
+   "layout": "big_numbers"
+  },
+  "status": "ready",
+  "photos": []
  }
 ]

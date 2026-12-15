@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-15",
+  "slot": "practical",
+  "status": "ready",
+  "issues": [],
+  "style": {
+    "palette": "navy_orange",
+    "bg": "rings",
+    "layout": "big_numbers"
+  },
+  "slides": [
+    "slide1.png"
+  ],
+  "post": {
+    "topic": "cheap protein foods",
+    "layout": "big_numbers",
+    "title": "Sasta protein: asli numbers",
+    "hook": "Ghar ke khane me kitna protein? (lagbhag, 100 g me)",
+    "items": [
+      {
+        "h": "~6g",
+        "d": "1 bade anda me (lagbhag)"
+      },
+      {
+        "h": "~18g",
+        "d": "Paneer, 100 g me"
+      },
+      {
+        "h": "7-9g",
+        "d": "Pakki dal, 100 g me. Sukhi dal me ~22-25 g"
+      },
+      {
+        "h": "~50g",
+        "d": "Soya chunks, 100 g SUKHE me. Bhigone/pakane par kam ho jaata hai"
+      },
+      {
+        "h": "3-4g",
+        "d": "Dahi, 100 g me"
+      }
+    ],
+    "takeaway": "Sukhe aur pakke khane ke numbers mat milao.",
+    "sources": [
+      "https://denzournutrition.com/blogs/news/protein-per-100g-paneer-chicken-egg-soya-dal"
+    ],
+    "title_seo": "Sasta Protein Food List: Anda, Paneer, Dal, Soya Chunks (Asli Numbers)",
+    "caption_ig": "Ghar ke simple khane me protein: anda, paneer, dal, soya chunks aur dahi. Dhyan rahe ki ye numbers lagbhag hain, aur sukhe aur pakke khane me alag hote hain.\n\nAapka sabse favourite sasta protein kaun sa hai?\n\nSave karo aur kisi dost ko bhejo jise ye kaam aaye. Roz aisi guide ke liye follow karo @abulkalamkinetix.",
+    "caption_fb": "Ghar ke simple khane me protein: anda, paneer, dal, soya chunks aur dahi. Dhyan rahe ki ye numbers lagbhag hain, aur sukhe aur pakke khane me alag hote hain.\n\nAapka sabse favourite sasta protein kaun sa hai?\n\nPost save karo aur gym wale dost ko share karo. Abul Kalam Kinetix par roz 3 kaam ki fitness posts aati hain.",
+    "keywords": [
+      "kam budget me protein",
+      "sasta protein food india",
+      "soya chunks protein per 100g",
+      "anda paneer dal protein"
+    ],
+    "hashtags": [
+      "ProteinDiet",
+      "BudgetFitness",
+      "HighProtein",
+      "FitnessIndia",
+      "AbulKalamKinetix"
+    ]
+  }
+}
