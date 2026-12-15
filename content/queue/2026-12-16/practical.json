@@ -36,5 +36,6 @@
     "GymBeginner",
     "WeightLoss",
     "AbulKalamKinetix"
-  ]
+  ],
+  "_pipeline_test": "image-builder-validation-only"
 }
