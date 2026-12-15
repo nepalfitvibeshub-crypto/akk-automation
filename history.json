@@ -60,5 +60,18 @@
   },
   "status": "ready",
   "photos": []
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "practical",
+  "topic": "fat loss myths",
+  "headline": "Fat loss ke 3 myths",
+  "style": {
+   "palette": "graphite_blue",
+   "bg": "grid",
+   "layout": "myth_fact"
+  },
+  "status": "ready",
+  "photos": []
  }
 ]
