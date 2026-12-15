@@ -108,6 +108,9 @@ def _data_uri(path):
     return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
 
 
+NUMB = '<div class="num">{}</div>'
+
+
 def _ic(item, images, n):
     """Round item badge: real photo if fetched, else vector icon, else nothing."""
     ph = (images or {}).get(f"item{n}")
@@ -248,7 +251,7 @@ def guide(p, style, images=None):
             for n, i in enumerate(items[:5], 1))
     else:
         rows = "".join(
-            f'<div class="row">{_ic(i, images, n) or f'<div class="num">{n}</div>'}<div><div class="rh">{e(i["h"])}</div><div class="rd">{e(i["d"])}</div></div></div>'
+            f'<div class="row">{_ic(i, images, n) or NUMB.format(n)}<div><div class="rh">{e(i["h"])}</div><div class="rd">{e(i["d"])}</div></div></div>'
             for n, i in enumerate(items[:5], 1))
     body = f'<div class="title h">{title}</div><div class="hook">{hook}</div><div class="list">{rows}</div>'
     if take:
