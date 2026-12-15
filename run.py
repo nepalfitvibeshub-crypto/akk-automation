@@ -110,7 +110,18 @@ def make(slot, mock=False):
             pid = pexels.fetch(it.get("photo_query"), out / f"item{n}.jpg", d + slot, used | set(got), "square", "medium")
             if pid:
                 images[f"item{n}"] = str(out / f"item{n}.jpg"); got.append(pid)
-    elif slot == "motivation" and not post.get("legend"):
+    elif slot == "motivation" and post.get("legend"):
+        # Option B: user-supplied photo (content/legends/<slug>.jpg|png). Their rights/AI label -> held for human review.
+        slug = re.sub(r"[^a-z0-9]+", "-", post["legend"]["name"].lower()).strip("-")
+        for ext in ("jpg", "jpeg", "png"):
+            f = ROOT / "content" / "legends" / f"{slug}.{ext}"
+            if f.exists():
+                images["legend"] = str(f)
+                if status == "ready":
+                    status = "needs_review"
+                    issues = list(issues) + ["User photo used: confirm photo rights / add AI label if AI-made, then post manually."]
+                break
+    elif slot == "motivation":
         pid = pexels.fetch(post.get("photo_query"), out / "photo.jpg", d + slot, used, "portrait", "large")
         if pid:
             images["photo"] = str(out / "photo.jpg"); got.append(pid)

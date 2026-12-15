@@ -187,12 +187,20 @@ LEGEND_CSS = """
 """
 
 
-def legend(p, style):
+def legend(p, style, images=None):
     lg = p["legend"]
     q = p["quote"]
     qs = 62 if len(q) <= 60 else 52 if len(q) <= 95 else 44
     css = LEGEND_CSS.replace("__HEAD__", FONT_STACK).replace("__QS__", str(qs))
-    body = (f'<div class="glow"></div><div class="fig">{icons.figure(lg.get("pose", "boxer"))}</div>'
+    ph = (images or {}).get("legend")
+    if ph and pathlib.Path(ph).exists():  # user-supplied photo (own rights): full-bleed with dark gradient
+        css += (".phot{position:absolute;left:0;right:0;top:0;height:800px;background:url(%s) center top/cover}"
+                ".phot:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 40%%,var(--bg) 100%%)}" % _data_uri(ph))
+        fig = '<div class="phot"></div>'
+    else:
+        fig = f'<div class="glow"></div><div class="fig">{icons.figure(lg.get("pose", "boxer"))}</div>'
+    body = (fig +
+            f''
             f'<div class="nm"><div class="n">{e(lg["name"])}</div><div class="r">{e(lg.get("role", ""))}</div></div>'
             f'<div class="qt"><div class="q">{e(q)}</div>'
             + (f'<div class="m">{e(p["match"])}</div>' if p.get("match") else "")
@@ -351,7 +359,7 @@ def build_slides(slot, content, style, images=None):
     """Return list of html strings for the post."""
     images = images or {}
     if slot == "motivation":
-        return [legend(content, style) if content.get("legend") else motivation(content, style, images)]
+        return [legend(content, style, images) if content.get("legend") else motivation(content, style, images)]
     if slot == "practical":
         return [guide(content, style, images)]
     if slot == "guide3d":

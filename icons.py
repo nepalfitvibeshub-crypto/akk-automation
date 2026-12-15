@@ -85,11 +85,21 @@ POSE_ALIAS = {"cricket": "batsman", "football": "footballer", "gym": "bodybuilde
 
 
 def figure(kind, color="currentColor"):
+    """Muscular silhouette: V-taper torso, thick upper arms/thighs tapering to forearms/calves, hands/feet."""
     kind = POSE_ALIAS.get(kind, kind)
     p = POSES.get(kind) or POSES["boxer"]
-    limbs = "".join(
-        '<polyline points="%s" fill="none" stroke-width="30"/>' % " ".join("%d,%d" % q for q in l) for l in p["limbs"])
-    torso = '<polyline points="%s" fill="none" stroke-width="70"/>' % " ".join("%d,%d" % q for q in p["torso"])
-    head = '<circle cx="%d" cy="%d" r="40" stroke="none"/>' % p["head"]
+    (nx, ny), (hx, hy) = p["torso"]
+    # V-taper torso polygon: wide shoulders -> narrow waist
+    tor = [(nx - 62, ny + 6), (nx + 62, ny + 6), (nx + 34, hy), (nx - 34, hy)]
+    torso = '<polygon points="%s" stroke-width="14"/>' % " ".join("%d,%d" % q for q in tor)
+    neck = '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke-width="34"/>' % (nx, ny - 10, nx, ny + 20)
+    limbs = ""
+    for l in p["limbs"]:
+        up, lo = [l[0], l[1]], [l[1], l[2]]
+        thick = 46 if l[0][1] < hy - 20 else 54  # arms vs legs
+        limbs += '<polyline points="%s" fill="none" stroke-width="%d"/>' % (" ".join("%d,%d" % q for q in up), thick)
+        limbs += '<polyline points="%s" fill="none" stroke-width="%d"/>' % (" ".join("%d,%d" % q for q in lo), int(thick * .68))
+        limbs += '<circle cx="%d" cy="%d" r="%d" stroke="none"/>' % (l[1][0], l[1][1], int(thick * .5))
+    head = '<ellipse cx="%d" cy="%d" rx="36" ry="42" stroke="none"/>' % p["head"]
     return ('<svg viewBox="0 0 440 500" xmlns="http://www.w3.org/2000/svg" fill="%s" stroke="%s" '
-            'stroke-linecap="round" stroke-linejoin="round">%s%s%s%s</svg>' % (color, color, torso, limbs, p["extra"], head))
+            'stroke-linecap="round" stroke-linejoin="round">%s%s%s%s%s</svg>' % (color, color, neck, torso, limbs, p["extra"], head))
