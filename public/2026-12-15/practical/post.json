@@ -4,8 +4,8 @@
   "status": "ready",
   "issues": [],
   "style": {
-    "palette": "navy_orange",
-    "bg": "rings",
+    "palette": "white_blue",
+    "bg": "glow",
     "layout": "big_numbers"
   },
   "slides": [
