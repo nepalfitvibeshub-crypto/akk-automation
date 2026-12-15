@@ -75,31 +75,22 @@ def make(slot, mock=False):
     if mock:
         post = json.loads(json.dumps(MOCK[slot]))
     elif queued.exists():
-        # Pre-researched and fact-checked post: no AI call needed.
+        # The 7 PM planner writes researched, fact-checked JSON here.
         post = json.loads(queued.read_text(encoding="utf-8"))
         print("using queued post:", queued.relative_to(ROOT))
     else:
-        print("no queued post for", d, slot, "-> AI draft (held for review)")
-        import content
-        post = content.make_post(slot, hist, d)
-        ok, issues, post = content.review(slot, post)
-        status = "needs_review"  # an AI draft is never published without a human look
-        if not content.STATE["grounded"]:
-            status = "needs_review"
-            issues = list(issues) + ["Web search quota unavailable: facts and trend were NOT verified online. Check before posting."]
+        raise FileNotFoundError(
+            f"Missing prepared queue file: {queued}. Refusing to create an unreviewed post."
+        )
     style = pick_style(slot, hist, seed=d + slot)
     if slot == "practical":
         style["layout"] = post.get("layout", style["layout"]) if post.get("layout") in render.GUIDE_LAYOUTS else style["layout"]
 
     images = {}
     if slot == "guide3d":
-        for key, prompt in [(f"ex{n}", e["image_prompt"]) for n, e in enumerate(post["exercises"][:3], 1)]:
-            p = out / f"{key}_art.png"
-            if mock or imagegen.generate(prompt, p):
-                if p.exists():
-                    images[key] = str(p)
-        if len(images) < 3 and status == "ready":
-            status = "needs_image"
+        # Use the built-in vector exercise illustrations when no reviewed art is supplied.
+        # No external AI-image credits are consumed by this pipeline.
+        issues.append("Code-based exercise illustrations used; no paid AI-image credits consumed.")
 
     # Optional real photos (Pexels). Missing key / no result -> vector icons are used instead.
     import pexels
