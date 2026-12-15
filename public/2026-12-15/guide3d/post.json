@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-15",
+  "slot": "guide3d",
+  "status": "needs_image",
+  "issues": [],
+  "style": {
+    "palette": "cream_green",
+    "bg": "solid",
+    "layout": "cover"
+  },
+  "slides": [
+    "slide1.png",
+    "slide2.png",
+    "slide3.png",
+    "slide4.png",
+    "slide5.png",
+    "slide6.png"
+  ],
+  "post": {
+    "topic": "Triceps 3 exercises",
+    "muscle": "Triceps",
+    "title": "Triceps chhote kyun?",
+    "subtitle": "3 best exercises, sahi form ke saath",
+    "exercises": [
+      {
+        "name": "Overhead Extension",
+        "sets": "3",
+        "reps": "10-12",
+        "rest": "60-90s",
+        "reps_label": "REPS",
+        "primary": [
+          "Triceps (long head)"
+        ],
+        "secondary": [
+          "Core"
+        ],
+        "good": [
+          "Kohni kaan ke paas",
+          "Neeche poora stretch",
+          "Control se upar"
+        ],
+        "bad": [
+          "Kohni bahar phailana",
+          "Kamar zyada mudna",
+          "Jhatke se upar"
+        ],
+        "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Overhead Extension. Front view, cable rope or dumbbell overhead. Show start and finish positions side by side."
+      },
+      {
+        "name": "Cable Pushdown",
+        "sets": "3",
+        "reps": "10-15",
+        "rest": "60s",
+        "reps_label": "REPS",
+        "primary": [
+          "Triceps"
+        ],
+        "secondary": [
+          "Forearms"
+        ],
+        "good": [
+          "Kohni body ke paas",
+          "Neeche poora lock-out",
+          "Dheere wapas"
+        ],
+        "bad": [
+          "Kandhe upar uthana",
+          "Aage jhuk kar dabana",
+          "Aadhi rep"
+        ],
+        "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Cable Pushdown. Front view at a cable stack. Show start and finish positions side by side."
+      },
+      {
+        "name": "Close-Grip Bench Press",
+        "sets": "3",
+        "reps": "6-10",
+        "rest": "90-120s",
+        "reps_label": "REPS",
+        "primary": [
+          "Triceps",
+          "Chest"
+        ],
+        "secondary": [
+          "Front shoulders"
+        ],
+        "good": [
+          "Grip kandhe jitni",
+          "Kohni body ke paas",
+          "Bar seene tak control se"
+        ],
+        "bad": [
+          "Bahut sankri grip",
+          "Kamar zyada uthana",
+          "Bar ko uchhalna"
+        ],
+        "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Close-Grip Bench Press. Side view lying on a flat bench. Show start and finish positions side by side."
+      }
+    ],
+    "mistakes": [
+      "Sirf pushdown karna",
+      "Bahut bhaari weight, adhoori rep",
+      "Kohni phailana",
+      "Overhead movement chhod dena"
+    ],
+    "cta_line": "Agli workout me kaam aayega. Save karo, dost ko bhejo.",
+    "sources": [],
+    "title_seo": "Triceps Ke 3 Best Exercise: Sets, Reps, Sahi Form",
+    "caption_ig": "Triceps ke 3 best exercises: overhead extension, cable pushdown aur close-grip bench press. Evidence suggest karta hai ki overhead movement triceps ke long head ko achhi tarah train karta hai (chhoti study, isliye pakka nahi).\n\nAap Triceps ke liye kaun sa exercise sabse zyada karte ho?\n\nSave karo aur kisi dost ko bhejo jise ye kaam aaye. Roz aisi guide ke liye follow karo @abulkalamkinetix.",
+    "caption_fb": "Triceps ke 3 best exercises: overhead extension, cable pushdown aur close-grip bench press. Evidence suggest karta hai ki overhead movement triceps ke long head ko achhi tarah train karta hai (chhoti study, isliye pakka nahi).\n\nAap Triceps ke liye kaun sa exercise sabse zyada karte ho?\n\nPost save karo aur gym wale dost ko share karo. Abul Kalam Kinetix par roz 3 kaam ki fitness posts aati hain.",
+    "keywords": [
+      "triceps ke best exercise",
+      "triceps kaise badhaye",
+      "triceps workout gym",
+      "overhead extension form"
+    ],
+    "hashtags": [
+      "TricepsWorkout",
+      "GymBeginner",
+      "ArmWorkout",
+      "FitnessIndia",
+      "AbulKalamKinetix"
+    ]
+  }
+}

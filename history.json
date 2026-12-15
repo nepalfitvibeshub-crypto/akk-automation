@@ -22,5 +22,17 @@
    "layout": "center_frame"
   },
   "status": "ready"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "guide3d",
+  "topic": "Triceps 3 exercises",
+  "headline": "Triceps chhote kyun?",
+  "style": {
+   "palette": "cream_green",
+   "bg": "solid",
+   "layout": "cover"
+  },
+  "status": "needs_image"
  }
 ]
