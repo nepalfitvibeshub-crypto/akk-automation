@@ -264,7 +264,21 @@ def guide(p, style, images=None):
 def _img_block(path, label):
     if path and pathlib.Path(path).exists():
         return f'<div class="imgbox"><img src="{_data_uri(path)}"></div>'
-    return f'<div class="imgbox ph">3D IMAGE: {e(label)}</div>'
+    low = str(label).lower()
+    if any(k in low for k in ("squat", "lunge", "deadlift", "leg", "calf")):
+        pose = "sprinter"
+    elif any(k in low for k in ("row", "pull", "pulldown", "lat")):
+        pose = "boxer"
+    else:
+        pose = "bodybuilder"
+    # Stylised, original SVG silhouette fallback: no stock-image dependency or paid credits.
+    figure = icons.figure(pose, color="var(--accent)")
+    return (
+        '<div class="imgbox vector">'
+        + figure
+        + f'<div class="vector-label">{e(str(label).upper())} • ILLUSTRATIVE FORM</div>'
+        + '</div>'
+    )
 
 
 EX_CSS = """
@@ -273,6 +287,9 @@ EX_CSS = """
 .name{font-size:84px;margin-top:8px}
 .imgbox{position:absolute;left:80px;right:80px;top:300px;height:480px;border-radius:22px;overflow:hidden;background:var(--card);display:flex;align-items:center;justify-content:center}
 .imgbox img{width:100%;height:100%;object-fit:contain}
+.imgbox.vector{flex-direction:column;gap:8px;padding:10px 0;background:linear-gradient(145deg,var(--card),var(--bg2))}
+.imgbox.vector svg{height:82%;width:auto;max-width:75%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.28))}
+.vector-label{font-size:18px;letter-spacing:2px;font-weight:800;color:var(--muted);text-align:center}
 .imgbox.ph{color:var(--muted);font-size:30px;border:3px dashed var(--muted)}
 .stat{position:absolute;left:80px;right:80px;top:800px;text-align:center}
 .stat .pill{font-size:34px;color:var(--fg);border-color:var(--fg)}
