@@ -101,6 +101,20 @@ def make(slot, mock=False):
         if len(images) < 3 and status == "ready":
             status = "needs_image"
 
+    # Optional real photos (Pexels). Missing key / no result -> vector icons are used instead.
+    import pexels
+    used = {i for h in hist for i in h.get("photos", [])}
+    got = []
+    if slot == "practical":
+        for n, it in enumerate(post.get("items", [])[:5], 1):
+            pid = pexels.fetch(it.get("photo_query"), out / f"item{n}.jpg", d + slot, used | set(got), "square", "medium")
+            if pid:
+                images[f"item{n}"] = str(out / f"item{n}.jpg"); got.append(pid)
+    elif slot == "motivation" and not post.get("legend"):
+        pid = pexels.fetch(post.get("photo_query"), out / "photo.jpg", d + slot, used, "portrait", "large")
+        if pid:
+            images["photo"] = str(out / "photo.jpg"); got.append(pid)
+
     htmls = render.build_slides(slot, post, style, images)
     paths = [out / f"slide{n}.png" for n in range(1, len(htmls) + 1)]
     render.render_html_list(htmls, paths)
@@ -109,7 +123,7 @@ def make(slot, mock=False):
             "slides": [p.name for p in paths], "post": post}
     (out / "post.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     hist.append({"date": d, "slot": slot, "topic": post.get("topic"), "headline": post.get("title") or post.get("lines", [""])[0],
-                 "style": style, "status": status})
+                 "style": style, "status": status, "photos": got})
     HISTORY.write_text(json.dumps(hist[-400:], ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"made {slot}: status={status} palette={style['palette']} layout={style['layout']} slides={len(paths)}")
 

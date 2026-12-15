@@ -9,6 +9,8 @@ import mimetypes
 import os
 import pathlib
 
+import icons
+
 W, H = 1080, 1350
 
 # name: (bg, bg2, fg, muted, accent, accent2, card)
@@ -36,16 +38,31 @@ BASE_CSS = """
 html,body{width:1080px;height:1350px;overflow:hidden}
 body{background:var(--bg);color:var(--fg);font-family:__BODY__;position:relative}
 .bgfx{position:absolute;inset:0;z-index:0}
-.wrap{position:absolute;inset:0;z-index:1}
+.wrap{position:absolute;inset:0;z-index:2}
 .h{font-family:__HEAD__;text-transform:uppercase;letter-spacing:1px;line-height:1.02}
-.foot{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:center;
- justify-content:space-between;padding:0 80px;border-top:2px solid color-mix(in srgb,var(--fg) 14%,transparent)}
-.brand{font-family:__HEAD__;font-size:34px;letter-spacing:5px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:150px;display:flex;align-items:center;
+ justify-content:space-between;padding:0 60px;background:color-mix(in srgb,var(--bg) 82%,#000);z-index:6;
+ border-top:4px solid var(--accent)}
+.fl{display:flex;align-items:center;gap:20px}
+.logo{width:84px;height:84px;border-radius:20px;background:var(--accent);color:var(--bg);font-family:__HEAD__;
+ font-size:50px;display:flex;align-items:center;justify-content:center;letter-spacing:1px;
+ box-shadow:0 0 0 4px color-mix(in srgb,var(--fg) 25%,transparent)}
+.logo.s{width:54px;height:54px;border-radius:14px;font-size:32px;box-shadow:none}
+.brand{font-family:__HEAD__;font-size:36px;letter-spacing:4px;color:var(--fg);line-height:1.1}
 .brand b{color:var(--accent);font-weight:400}
-.pg{font-size:26px;color:var(--muted);font-weight:600}
-.disc{position:absolute;left:80px;right:80px;bottom:136px;font-size:20px;color:var(--muted);line-height:1.35}
-.wm{position:absolute;top:34px;right:80px;z-index:5;font-size:24px;font-weight:700;letter-spacing:1px;color:var(--fg);opacity:.55}
-.ctaf{font-size:26px;padding:8px 22px;border-width:3px}
+.hnd{font-size:24px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin-top:2px}
+.cta{background:var(--accent);color:var(--bg);font-weight:800;font-size:34px;padding:18px 34px;border-radius:70px;
+ letter-spacing:1px;box-shadow:0 6px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.disc{position:absolute;left:80px;right:80px;bottom:166px;font-size:20px;color:var(--muted);line-height:1.35}
+.wm{position:absolute;top:28px;right:44px;z-index:7;display:flex;align-items:center;gap:12px;font-size:25px;
+ font-weight:800;letter-spacing:.5px;color:var(--fg);opacity:.85;background:color-mix(in srgb,var(--bg) 70%,transparent);
+ padding:6px 16px 6px 8px;border-radius:40px}
+.diag{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.diag div{position:absolute;left:-200px;right:-200px;top:520px;transform:rotate(-28deg);text-align:center;
+ font-family:__HEAD__;font-size:130px;letter-spacing:14px;color:var(--fg);opacity:.06;white-space:nowrap}
+.ic{display:flex;align-items:center;justify-content:center;flex:0 0 96px;width:96px;height:96px;border-radius:50%;
+ background:color-mix(in srgb,var(--fg) 10%,var(--card));overflow:hidden}
+.ic svg{width:70px;height:70px}.ic img{width:100%;height:100%;object-fit:cover}
 .pill{display:inline-block;border:3px solid var(--accent);color:var(--accent);padding:10px 26px;
  border-radius:60px;font-weight:700;font-size:28px}
 """
@@ -71,16 +88,18 @@ def e(x):
 
 
 HANDLE = os.environ.get("AKK_HANDLE", "@abulkalamkinetix")
-CTAS = ["SAVE KARO", "DOST KO BHEJO", "FOLLOW KARO"]
+CTAS = ["SAVE KARO", "SHARE KARO", "FOLLOW KARO"]
 
 
 def _footer(page=None, total=None, cta=None):
-    """Every image carries: brand bar, CTA pill, and a corner watermark with the page handle."""
+    """Every image carries: AK logo badge, brand + handle, big filled CTA, top-right handle chip, faint diagonal watermark."""
     cta = cta or CTAS[((page or 1) - 1) % len(CTAS)]
     pg = f" &nbsp;{page}/{total}" if page else ""
-    return (f'<div class="wm">{e(HANDLE)}{pg}</div>'
-            f'<div class="foot"><div class="brand">ABUL KALAM <b>KINETIX</b></div>'
-            f'<div class="pill ctaf">{e(cta)} &#10003;</div></div>')
+    return (f'<div class="diag"><div>ABUL KALAM KINETIX</div></div>'
+            f'<div class="wm"><span class="logo s">AK</span>{e(HANDLE)}{pg}</div>'
+            f'<div class="foot"><div class="fl"><div class="logo">AK</div><div><div class="brand">ABUL KALAM <b>KINETIX</b></div>'
+            f'<div class="hnd">{e(HANDLE)}</div></div></div>'
+            f'<div class="cta">{e(cta)} &#10003;</div></div>')
 
 
 def _data_uri(path):
@@ -89,14 +108,23 @@ def _data_uri(path):
     return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
 
 
+def _ic(item, images, n):
+    """Round item badge: real photo if fetched, else vector icon, else nothing."""
+    ph = (images or {}).get(f"item{n}")
+    if ph and pathlib.Path(ph).exists():
+        return f'<div class="ic"><img src="{_data_uri(ph)}"></div>'
+    sv = icons.svg(item.get("icon", ""))
+    return f'<div class="ic">{sv}</div>' if sv else ""
+
+
 def _page(body, style, page=None, total=None, extra_css="", cta=None):
     css = _css(style["palette"], style["bg"]) + extra_css
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>'
-            f'<div class="bgfx"></div><div class="wrap">{body}</div>{_footer(page, total, cta)}</body></html>')
+            f'<div class="bgfx"></div>{_footer(page, total, cta)}<div class="wrap">{body}</div></body></html>')
 
 
 # ---------------------------------------------------------------- motivation
-def motivation(p, style):
+def motivation(p, style, images=None):
     raw = p["lines"]
     lines = [e(l) for l in raw]
     tag = e(p.get("tag", "DISCIPLINE"))
@@ -111,7 +139,7 @@ def motivation(p, style):
 .tag{position:absolute;left:80px;top:90px;font-size:30px;letter-spacing:9px;font-weight:700;color:var(--accent)}
 .bar{position:absolute;left:80px;top:150px;width:120px;height:8px;background:var(--accent)}
 .q{position:absolute;left:70px;top:170px;font-family:Georgia,serif;font-size:220px;line-height:1;color:var(--accent);opacity:.9}
-.txt{position:absolute;left:80px;right:80px;top:330px;bottom:170px;display:flex;flex-direction:column;justify-content:center}
+.txt{position:absolute;left:80px;right:80px;top:400px;bottom:190px;display:flex;flex-direction:column;justify-content:center}
 .l{font-family:__HEAD__;text-transform:uppercase;font-size:__S__px;line-height:1.1;margin-bottom:14px}
 .l.p{color:var(--accent);font-size:__P__px;margin-top:22px}
 .sub{margin-top:36px;font-size:32px;line-height:1.45;color:var(--muted);font-weight:500}
@@ -122,18 +150,60 @@ def motivation(p, style):
         css += ".q{display:none}.in{border-left:12px solid var(--accent);padding-left:46px}"
     elif lay == "bands":
         css += ".q{display:none}.l{background:var(--card);border-left:14px solid var(--accent);padding:18px 28px;font-size:%dpx}.l.p{background:var(--accent);color:var(--bg);border-left-color:var(--fg);font-size:%dpx;margin-top:0}" % (round(S * .85), round(P * .85))
-    body = '<div class="frame"></div>' if lay == "center_frame" else ""
+    photo = (images or {}).get("photo")
+    art = icons.svg(p.get("art", ""))
+    if photo and pathlib.Path(photo).exists():
+        css += (".hero{position:absolute;inset:0;background:url(%s) center/cover;z-index:0}"
+                ".hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.72) 55%%,rgba(0,0,0,.9))}"
+                ".l,.sub{color:#fff!important;text-shadow:0 3px 14px rgba(0,0,0,.7)}.l.p{color:var(--accent)!important}.bands .l{background:rgba(0,0,0,.45)}" % _data_uri(photo))
+        art = ""
+    if art:
+        css += ".art{position:absolute;right:60px;top:70px;width:300px;height:300px;opacity:.95;filter:drop-shadow(0 8px 0 rgba(0,0,0,.25))}.art svg{width:100%;height:100%}"
+    body = '<div class="hero"></div>' if (photo and pathlib.Path(photo).exists()) else ""
+    body += f'<div class="art">{art}</div>' if art else ""
+    body += '<div class="frame"></div>' if lay == "center_frame" else ""
     body += f'<div class="tag">{tag}</div><div class="bar"></div><div class="q">&ldquo;</div>'
     body += '<div class="txt"><div class="in">' + "".join(f'<div class="l">{l}</div>' for l in rest) + f'<div class="l p">{punch}</div>'
     body += (f'<div class="sub">{sub}</div>' if sub else "") + "</div></div>"
     return _page(body, style, extra_css=css, cta=p.get("cta"))
 
 
+
+# ---------------------------------------------------------------- legend quote (silhouette icon + verified quote)
+LEGEND_CSS = """
+.fig{position:absolute;left:50%;top:70px;width:520px;height:600px;margin-left:-260px;color:var(--accent)}
+.fig svg{width:100%;height:100%;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
+.glow{position:absolute;left:50%;top:150px;width:700px;height:700px;margin-left:-350px;border-radius:50%;
+ background:radial-gradient(circle,color-mix(in srgb,var(--accent) 38%,transparent),transparent 65%)}
+.nm{position:absolute;left:0;right:0;top:640px;text-align:center}
+.nm .n{display:inline-block;background:var(--accent);color:var(--bg);font-family:__HEAD__;font-size:62px;letter-spacing:4px;
+ padding:6px 32px;text-transform:uppercase}
+.nm .r{margin-top:10px;font-size:26px;letter-spacing:8px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.qt{position:absolute;left:80px;right:80px;top:780px;bottom:180px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.qt .q{font-family:__HEAD__;text-transform:uppercase;line-height:1.12;font-size:__QS__px}
+.qt .q:before{content:"\\201C";color:var(--accent)}.qt .q:after{content:"\\201D";color:var(--accent)}
+.qt .m{margin-top:22px;font-size:30px;font-weight:700;color:var(--accent);line-height:1.35}
+.qt .src{margin-top:12px;font-size:21px;color:var(--muted);font-weight:500}
+"""
+
+
+def legend(p, style):
+    lg = p["legend"]
+    q = p["quote"]
+    qs = 62 if len(q) <= 60 else 52 if len(q) <= 95 else 44
+    css = LEGEND_CSS.replace("__HEAD__", FONT_STACK).replace("__QS__", str(qs))
+    body = (f'<div class="glow"></div><div class="fig">{icons.figure(lg.get("pose", "boxer"))}</div>'
+            f'<div class="nm"><div class="n">{e(lg["name"])}</div><div class="r">{e(lg.get("role", ""))}</div></div>'
+            f'<div class="qt"><div class="q">{e(q)}</div>'
+            + (f'<div class="m">{e(p["match"])}</div>' if p.get("match") else "")
+            + (f'<div class="src">Source: {e(p["source"])}</div>' if p.get("source") else "") + "</div>")
+    return _page(body, style, extra_css=css, cta=p.get("cta"))
+
 # ---------------------------------------------------------------- practical guide
 DISCLAIMER = "General jaankari hai, medical advice nahi. Chot ya bimari ho to doctor se poochein."
 
 
-def guide(p, style):
+def guide(p, style, images=None):
     lay = style["layout"]
     title = e(p["title"])
     hook = e(p.get("hook", ""))
@@ -142,8 +212,8 @@ def guide(p, style):
 .title{position:absolute;left:80px;right:80px;top:80px;font-size:96px}
 .hook{position:absolute;left:80px;right:80px;top:300px;font-size:32px;color:var(--muted);font-weight:500;line-height:1.4}
 .list{position:absolute;left:80px;right:80px;top:390px}
-.take{position:absolute;left:80px;right:80px;bottom:200px;background:var(--accent);color:var(--bg);
- padding:26px 34px;font-size:34px;font-weight:700;line-height:1.35;border-radius:18px}
+.take{position:absolute;left:80px;right:80px;bottom:228px;background:var(--accent);color:var(--bg);
+ padding:24px 34px;font-size:34px;font-weight:700;line-height:1.35;border-radius:18px}
 .row{display:flex;gap:26px;align-items:flex-start;margin-bottom:26px}
 .num{flex:0 0 74px;height:74px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:__HEAD__;font-size:44px;display:flex;align-items:center;justify-content:center}
 .rh{font-size:38px;font-weight:700;line-height:1.2}
@@ -153,23 +223,24 @@ def guide(p, style):
 .fact{font-size:34px;font-weight:700;margin-top:8px;line-height:1.3}
 .fact b{color:var(--accent)}
 .big{font-family:__HEAD__;font-size:92px;color:var(--accent);flex:0 0 250px;line-height:1}
+.card.row{align-items:center}
 """.replace("__HEAD__", FONT_STACK)
     items = p.get("items", [])
     dense = len(items) >= 5 or sum(len(i.get("d", "")) for i in items) > 260
     if dense and lay == "big_numbers":
-        css += (".big{font-size:62px;flex:0 0 190px}.card{padding:12px 24px;margin-bottom:14px;align-items:center}"
-                ".card .rd{font-size:27px!important}.take{bottom:215px}")
+        css += (".big{font-size:58px;flex:0 0 170px}.ic{flex:0 0 84px;width:84px;height:84px}.ic svg{width:60px;height:60px}.card{padding:10px 22px;margin-bottom:12px;gap:18px;align-items:center}"
+                ".card .rd{font-size:27px!important}.take{bottom:228px}")
     if lay == "myth_fact":
         rows = "".join(
-            f'<div class="card"><div class="myth">MYTH: {e(i["myth"])}</div><div class="fact"><b>FACT:</b> {e(i["fact"])}</div></div>'
-            for i in items[:4])
+            f'<div class="card" style="display:flex;gap:22px;align-items:center">{_ic(i, images, n)}<div><div class="myth">MYTH: {e(i["myth"])}</div><div class="fact"><b>FACT:</b> {e(i["fact"])}</div></div></div>'
+            for n, i in enumerate(items[:4], 1))
     elif lay == "big_numbers":
         rows = "".join(
-            f'<div class="card row"><div class="big">{e(i["h"])}</div><div><div class="rd" style="color:var(--fg);font-size:32px;font-weight:600;line-height:1.3">{e(i["d"])}</div></div></div>'
-            for i in items[:5])
+            f'<div class="card row">{_ic(i, images, n)}<div class="big">{e(i["h"])}</div><div><div class="rd" style="color:var(--fg);font-size:32px;font-weight:600;line-height:1.3">{e(i["d"])}</div></div></div>'
+            for n, i in enumerate(items[:5], 1))
     else:
         rows = "".join(
-            f'<div class="row"><div class="num">{n}</div><div><div class="rh">{e(i["h"])}</div><div class="rd">{e(i["d"])}</div></div></div>'
+            f'<div class="row">{_ic(i, images, n) or f'<div class="num">{n}</div>'}<div><div class="rh">{e(i["h"])}</div><div class="rd">{e(i["d"])}</div></div></div>'
             for n, i in enumerate(items[:5], 1))
     body = f'<div class="title h">{title}</div><div class="hook">{hook}</div><div class="list">{rows}</div>'
     if take:
@@ -280,9 +351,9 @@ def build_slides(slot, content, style, images=None):
     """Return list of html strings for the post."""
     images = images or {}
     if slot == "motivation":
-        return [motivation(content, style)]
+        return [legend(content, style) if content.get("legend") else motivation(content, style, images)]
     if slot == "practical":
-        return [guide(content, style)]
+        return [guide(content, style, images)]
     if slot == "guide3d":
         exs = content["exercises"][:3]
         total = 2 + len(exs) + 1  # cover + exercises + mistakes + cta
