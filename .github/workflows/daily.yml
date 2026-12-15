@@ -1,40 +1,34 @@
-name: AKK daily posts
+name: AKK daily image builder
 
 on:
-  schedule:
-    # Nepal time (UTC+5:45): 8:00 AM, 3:00 PM, 7:00 PM
-    - cron: "15 2 * * *"    # 08:00 NPT  -> guide3d
-    - cron: "15 9 * * *"    # 15:00 NPT  -> practical
-    - cron: "15 13 * * *"   # 19:00 NPT  -> motivation
+  # The 7 PM planner commits one prepared JSON file; that push builds the real image assets.
+  push:
+    paths:
+      - "content/queue/**/*.json"
   workflow_dispatch:
     inputs:
       slot:
         description: "guide3d | practical | motivation"
         required: true
-        default: "motivation"
+        default: "practical"
+      date:
+        description: "Nepal date YYYY-MM-DD (optional; defaults to today)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
 
 concurrency:
-  group: akk-posting
+  group: akk-image-builder
   cancel-in-progress: false
 
 jobs:
-  run:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-      # Same token secret name as the previous setup; Page and Instagram IDs were already configured there.
-      META_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
-      IG_USER_ID: '17841464135838576'
-      FB_PAGE_ID: '214975035025479'
-      # set repo variable AUTO_POST=true to publish automatically; otherwise it only prepares the post
-      AUTO_POST: ${{ vars.AUTO_POST }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,7 +36,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies and fonts
+      - name: Install renderer dependencies and fonts
         run: |
           pip install -r requirements.txt
           playwright install --with-deps chromium
@@ -52,27 +46,60 @@ jobs:
           done
           fc-cache -f
 
-      - name: Pick slot
-        id: slot
+      - name: Pick prepared queue
+        id: queue
+        shell: bash
         run: |
-          if [ -n "${{ github.event.inputs.slot }}" ]; then S="${{ github.event.inputs.slot }}";
-          elif [ "${{ github.event.schedule }}" = "15 2 * * *" ]; then S=guide3d;
-          elif [ "${{ github.event.schedule }}" = "15 9 * * *" ]; then S=practical;
-          else S=motivation; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            S="${{ inputs.slot }}"
+            D="${{ inputs.date }}"
+            if [ -z "$D" ]; then D="$(TZ=Asia/Kathmandu date +%F)"; fi
+          else
+            FILE="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" | grep -E '^content/queue/[0-9]{4}-[0-9]{2}-[0-9]{2}/(guide3d|practical|motivation)\.json$' | head -n 1)"
+            if [ -z "$FILE" ]; then echo "No supported queue JSON changed"; exit 1; fi
+            D="$(echo "$FILE" | cut -d/ -f3)"
+            S="$(basename "$FILE" .json)"
+          fi
+          if [ ! -f "content/queue/$D/$S.json" ]; then
+            echo "Queue file missing: content/queue/$D/$S.json"; exit 1
+          fi
           echo "slot=$S" >> "$GITHUB_OUTPUT"
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          echo "AKK_DATE=$D" >> "$GITHUB_ENV"
+          echo "AKK_SLOT=$S" >> "$GITHUB_ENV"
 
-      - name: Research, write, fact-check, render
-        run: python run.py make ${{ steps.slot.outputs.slot }}
+      - name: Render one post as real image files
+        run: python run.py make "${{ steps.queue.outputs.slot }}"
 
-      - name: Commit images (Meta needs a public URL)
+      - name: Convert feed images to Instagram-compatible JPEG
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from PIL import Image
+          out = Path("public") / os.environ["AKK_DATE"] / os.environ["AKK_SLOT"]
+          meta_path = out / "post.json"
+          meta = json.loads(meta_path.read_text(encoding="utf-8"))
+          jpg_names = []
+          for name in meta.get("slides", []):
+              src = out / name
+              if not src.exists():
+                  raise FileNotFoundError(src)
+              dst = src.with_suffix(".jpg")
+              with Image.open(src) as im:
+                  im.convert("RGB").save(dst, "JPEG", quality=92, optimize=True)
+              jpg_names.append(dst.name)
+          if not jpg_names:
+              raise RuntimeError("No rendered slide images were produced")
+          meta["slides"] = jpg_names
+          meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+
+      - name: Commit generated images and metadata
         run: |
           git config user.name "akk-bot"
           git config user.email "akk-bot@users.noreply.github.com"
           git add public history.json
-          git commit -m "post ${{ steps.slot.outputs.slot }} $(date -u +%F)" || echo "nothing to commit"
-          git pull --rebase origin ${{ github.ref_name }} || true
+          git commit -m "render ${{ steps.queue.outputs.slot }} ${{ steps.queue.outputs.date }}"
+          git pull --rebase origin "${{ github.ref_name }}"
           git push
-
-      - name: Publish to Instagram + Facebook
-        if: ${{ vars.AUTO_POST == 'true' }}
-        run: python run.py post ${{ steps.slot.outputs.slot }}
