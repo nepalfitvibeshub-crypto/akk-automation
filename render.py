@@ -183,7 +183,7 @@ LEGEND_CSS = """
 .qt .q{font-family:__HEAD__;text-transform:uppercase;line-height:1.12;font-size:__QS__px}
 .qt .q:before{content:"\\201C";color:var(--accent)}.qt .q:after{content:"\\201D";color:var(--accent)}
 .qt .m{margin-top:22px;font-size:30px;font-weight:700;color:var(--accent);line-height:1.35}
-.qt .src{margin-top:12px;font-size:21px;color:var(--muted);font-weight:500}
+.qt .strip{margin-top:26px;align-self:center;border:3px solid var(--accent);color:var(--accent);font-weight:800;font-size:26px;letter-spacing:2px;padding:10px 26px;border-radius:50px}
 """
 
 
@@ -196,7 +196,7 @@ def legend(p, style):
             f'<div class="nm"><div class="n">{e(lg["name"])}</div><div class="r">{e(lg.get("role", ""))}</div></div>'
             f'<div class="qt"><div class="q">{e(q)}</div>'
             + (f'<div class="m">{e(p["match"])}</div>' if p.get("match") else "")
-            + (f'<div class="src">Source: {e(p["source"])}</div>' if p.get("source") else "") + "</div>")
+            + '<div class="strip">SAVE KARO &nbsp;&bull;&nbsp; DOST KO BHEJO &nbsp;&bull;&nbsp; FOLLOW KARO</div></div>')
     return _page(body, style, extra_css=css, cta=p.get("cta"))
 
 # ---------------------------------------------------------------- practical guide
