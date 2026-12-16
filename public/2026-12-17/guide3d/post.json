@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-17",
+  "slot": "guide3d",
+  "status": "ready",
+  "issues": [
+    "Code-based exercise illustrations used; no paid AI-image credits consumed."
+  ],
+  "style": {
+    "palette": "sand_red",
+    "bg": "diagonal",
+    "layout": "cover"
+  },
+  "slides": [
+    "slide1.jpg",
+    "slide2.jpg",
+    "slide3.jpg",
+    "slide4.jpg",
+    "slide5.jpg",
+    "slide6.jpg"
+  ],
+  "post": {
+    "topic": "Shoulders 3 exercises",
+    "muscle": "Shoulders",
+    "title": "Shoulders ko smart train karo",
+    "subtitle": "Front, side aur rear delts ke liye 3 moves",
+    "exercises": [
+      {
+        "name": "Seated Dumbbell Shoulder Press",
+        "sets": "3",
+        "reps": "8-10",
+        "rest": "120s",
+        "reps_label": "REPS",
+        "primary": [
+          "Front delts",
+          "Side delts"
+        ],
+        "secondary": [
+          "Triceps"
+        ],
+        "good": [
+          "Back ko pad par support do",
+          "Dumbbells ko control se press karo",
+          "Ribs ko flare na hone do"
+        ],
+        "bad": [
+          "Lower back ko zyada arch karna",
+          "Dumbbells ko zor se takrana",
+          "Half reps aur bouncing"
+        ],
+        "image_prompt": "premium stylised 3D anatomical muscular male figure, dark graphite body with shoulder deltoid heads highlighted bright green, light warm ivory studio background, seated dumbbell shoulder press, side-front three-quarter view, show start and finish positions side by side, realistic joint alignment, no text, no logo"
+      },
+      {
+        "name": "Single-Arm Cable Lateral Raise",
+        "sets": "3",
+        "reps": "12-15",
+        "rest": "60-90s",
+        "reps_label": "REPS",
+        "primary": [
+          "Side delts"
+        ],
+        "secondary": [
+          "Upper traps"
+        ],
+        "good": [
+          "Cable ko body ke side se uthao",
+          "Elbow ko soft rakho",
+          "Shoulder height tak control se uthao"
+        ],
+        "bad": [
+          "Body ko swing karna",
+          "Weight ko jhatke se uthana",
+          "Shoulders ko kaan ki taraf shrug karna"
+        ],
+        "image_prompt": "premium stylised 3D anatomical muscular male figure, side deltoid highlighted bright green, single arm cable lateral raise, front three-quarter view, show start and finish positions side by side, cable attached low pulley, neutral wrist and soft elbow, light warm ivory studio background, no text, no logo"
+      },
+      {
+        "name": "Reverse Pec Deck",
+        "sets": "2",
+        "reps": "12-15",
+        "rest": "60-90s",
+        "reps_label": "REPS",
+        "primary": [
+          "Rear delts"
+        ],
+        "secondary": [
+          "Mid traps",
+          "Rhomboids"
+        ],
+        "good": [
+          "Chest ko pad par rakho",
+          "Arms ko shoulder line me kholo",
+          "Return ko dheere control karo"
+        ],
+        "bad": [
+          "Lower back se jhatka dena",
+          "Handles ko bahut peeche kheenchna",
+          "Shoulders shrug karna"
+        ],
+        "image_prompt": "premium stylised 3D anatomical muscular male figure, rear deltoids highlighted bright green, reverse pec deck rear delt fly machine, rear three-quarter view, show start and finish positions side by side, chest supported, correct arm path, light warm ivory studio background, no text, no logo"
+      }
+    ],
+    "mistakes": [
+      "Har set me body ko swing karna",
+      "Side raise me bahut heavy weight",
+      "Rear delts ko ignore karna",
+      "Pain ke through press karna"
+    ],
+    "cta_line": "Shoulder day ke liye save karo aur gym partner ko bhejo.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11209834/"
+    ],
+    "title_seo": "3 Shoulder Exercises for Front Side Rear Delts | Sets Reps Form",
+    "caption_ig": "Shoulder workout me sirf heavy overhead press kaafi nahi. Front, side aur rear delts ko balanced tareeke se train karo.\\n\\n1. Seated Dumbbell Shoulder Press — 3 × 8–10\\n2. Single-Arm Cable Lateral Raise — 3 × 12–15\\n3. Reverse Pec Deck — 2 × 12–15\\n\\nWeight aisa chuno jisme reps control me rahen. Sharp pain ho to exercise rok do.\\n\\nSave this for your next shoulder day. Follow @abulkalamkinetix for practical fitness education.",
+    "caption_fb": "Shoulder workout me front, side aur rear delts ko train karna mat bhoolo.\\n\\n1. Seated Dumbbell Shoulder Press — 3 × 8–10\\n2. Single-Arm Cable Lateral Raise — 3 × 12–15\\n3. Reverse Pec Deck — 2 × 12–15\\n\\nForm pe focus karo, weight ko control karo aur apni ability ke hisaab se load rakho. Sharp pain ho to stop karo.\\n\\nPost save karo aur apne gym partner ko share karo.",
+    "keywords": [
+      "shoulder workout",
+      "front side rear delts",
+      "lateral raise form",
+      "rear delt exercise",
+      "beginner shoulder training"
+    ],
+    "hashtags": [
+      "ShoulderWorkout",
+      "DeltsTraining",
+      "GymEducation",
+      "FitnessNepal",
+      "AbulKalamKinetix"
+    ]
+  }
+}

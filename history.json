@@ -73,5 +73,18 @@
   },
   "status": "ready",
   "photos": []
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "guide3d",
+  "topic": "Shoulders 3 exercises",
+  "headline": "Shoulders ko smart train karo",
+  "style": {
+   "palette": "sand_red",
+   "bg": "diagonal",
+   "layout": "cover"
+  },
+  "status": "ready",
+  "photos": []
  }
 ]
