@@ -1,109 +1,110 @@
 {
-  "topic": "Legs 3 exercises",
-  "muscle": "Legs",
-  "title": "Legs day skip mat karo",
-  "subtitle": "3 exercises, poori leg ke liye",
+  "topic": "Shoulders 3 exercises",
+  "muscle": "Shoulders",
+  "title": "Shoulders ko smart train karo",
+  "subtitle": "Front, side aur rear delts ke liye 3 moves",
   "exercises": [
     {
-      "name": "Squat",
+      "name": "Seated Dumbbell Shoulder Press",
       "sets": "3",
-      "reps": "6-10",
+      "reps": "8-10",
       "rest": "120s",
       "reps_label": "REPS",
       "primary": [
-        "Quads",
-        "Glutes"
+        "Front delts",
+        "Side delts"
       ],
       "secondary": [
-        "Hamstrings",
-        "Core"
+        "Triceps"
       ],
       "good": [
-        "Ghutne pairon ki disha me",
-        "Kamar seedhi, seena upar",
-        "Control se neeche"
+        "Back ko pad par support do",
+        "Dumbbells ko control se press karo",
+        "Ribs ko flare na hone do"
       ],
       "bad": [
-        "Ghutne andar girna",
-        "Edi uthana",
-        "Kamar gol karna"
+        "Lower back ko zyada arch karna",
+        "Dumbbells ko zor se takrana",
+        "Half reps aur bouncing"
       ],
-      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Squat. Side view barbell or goblet squat. Show start and finish positions side by side."
+      "image_prompt": "premium stylised 3D anatomical muscular male figure, dark graphite body with shoulder deltoid heads highlighted bright green, light warm ivory studio background, seated dumbbell shoulder press, side-front three-quarter view, show start and finish positions side by side, realistic joint alignment, no text, no logo"
     },
     {
-      "name": "Romanian Deadlift",
+      "name": "Single-Arm Cable Lateral Raise",
       "sets": "3",
-      "reps": "8-10",
-      "rest": "90-120s",
+      "reps": "12-15",
+      "rest": "60-90s",
       "reps_label": "REPS",
       "primary": [
-        "Hamstrings",
-        "Glutes"
+        "Side delts"
       ],
       "secondary": [
-        "Lower back"
+        "Upper traps"
       ],
       "good": [
-        "Hip peeche dhakelo",
-        "Bar pair ke paas",
-        "Peeth seedhi"
+        "Cable ko body ke side se uthao",
+        "Elbow ko soft rakho",
+        "Shoulder height tak control se uthao"
       ],
       "bad": [
-        "Peeth gol karna",
-        "Ghutne bahut modna",
-        "Bar body se door"
+        "Body ko swing karna",
+        "Weight ko jhatke se uthana",
+        "Shoulders ko kaan ki taraf shrug karna"
       ],
-      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Romanian Deadlift. Side view hip hinge with barbell. Show start and finish positions side by side."
+      "image_prompt": "premium stylised 3D anatomical muscular male figure, side deltoid highlighted bright green, single arm cable lateral raise, front three-quarter view, show start and finish positions side by side, cable attached low pulley, neutral wrist and soft elbow, light warm ivory studio background, no text, no logo"
     },
     {
-      "name": "Walking Lunge",
-      "sets": "3",
-      "reps": "10-12",
-      "rest": "90s",
+      "name": "Reverse Pec Deck",
+      "sets": "2",
+      "reps": "12-15",
+      "rest": "60-90s",
       "reps_label": "REPS",
       "primary": [
-        "Quads",
-        "Glutes"
+        "Rear delts"
       ],
       "secondary": [
-        "Hamstrings",
-        "Calves"
+        "Mid traps",
+        "Rhomboids"
       ],
       "good": [
-        "Lamba kadam",
-        "Agla ghutna pair ke upar",
-        "Seedha khade raho"
+        "Chest ko pad par rakho",
+        "Arms ko shoulder line me kholo",
+        "Return ko dheere control karo"
       ],
       "bad": [
-        "Chhote kadam",
-        "Ghutna andar girna",
-        "Aage jhuk jaana"
+        "Lower back se jhatka dena",
+        "Handles ko bahut peeche kheenchna",
+        "Shoulders shrug karna"
       ],
-      "image_prompt": "stylised premium 3D anatomical figure, dark graphite body with visible muscle fibres, target muscle glowing bright green, plain light grey-blue studio background, clean flat lighting, correct exercise form, original character with no mask, no logo, no text, no watermark. Exercise: Walking Lunge. Side view walking lunge with dumbbells. Show start and finish positions side by side."
+      "image_prompt": "premium stylised 3D anatomical muscular male figure, rear deltoids highlighted bright green, reverse pec deck rear delt fly machine, rear three-quarter view, show start and finish positions side by side, chest supported, correct arm path, light warm ivory studio background, no text, no logo"
     }
   ],
   "mistakes": [
-    "Leg day skip karna",
-    "Bina control ke aadhi squat",
-    "Garam hue bina bhaari weight",
-    "Ghutne andar girne dena"
+    "Har set me body ko swing karna",
+    "Side raise me bahut heavy weight",
+    "Rear delts ko ignore karna",
+    "Pain ke through press karna"
   ],
-  "cta_line": "Agli workout me kaam aayega. Save karo, dost ko bhejo.",
-  "sources": [],
-  "title_seo": "Legs Ke 3 Best Exercise: Sets, Reps, Sahi Form",
-  "caption_ig": "Legs ke 3 exercise: squat, Romanian deadlift aur walking lunge. Pehle halke weight par form seekho, phir dheere badhao.\n\nAap Legs ke liye kaun sa exercise sabse zyada karte ho?\n\nSave karo aur kisi dost ko bhejo jise ye kaam aaye. Roz aisi guide ke liye follow karo @abulkalamkinetix.",
-  "caption_fb": "Legs ke 3 exercise: squat, Romanian deadlift aur walking lunge. Pehle halke weight par form seekho, phir dheere badhao.\n\nAap Legs ke liye kaun sa exercise sabse zyada karte ho?\n\nPost save karo aur gym wale dost ko share karo. Abul Kalam Kinetix par roz 3 kaam ki fitness posts aati hain.",
+  "cta_line": "Shoulder day ke liye save karo aur gym partner ko bhejo.",
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11209834/"
+  ],
+  "title_seo": "3 Shoulder Exercises for Front Side Rear Delts | Sets Reps Form",
+  "caption_ig": "Shoulder workout me sirf heavy overhead press kaafi nahi. Front, side aur rear delts ko balanced tareeke se train karo.\\n\\n1. Seated Dumbbell Shoulder Press — 3 × 8–10\\n2. Single-Arm Cable Lateral Raise — 3 × 12–15\\n3. Reverse Pec Deck — 2 × 12–15\\n\\nWeight aisa chuno jisme reps control me rahen. Sharp pain ho to exercise rok do.\\n\\nSave this for your next shoulder day. Follow @abulkalamkinetix for practical fitness education.",
+  "caption_fb": "Shoulder workout me front, side aur rear delts ko train karna mat bhoolo.\\n\\n1. Seated Dumbbell Shoulder Press — 3 × 8–10\\n2. Single-Arm Cable Lateral Raise — 3 × 12–15\\n3. Reverse Pec Deck — 2 × 12–15\\n\\nForm pe focus karo, weight ko control karo aur apni ability ke hisaab se load rakho. Sharp pain ho to stop karo.\\n\\nPost save karo aur apne gym partner ko share karo.",
   "keywords": [
-    "leg day workout",
-    "squat sahi form",
-    "legs ke best exercise",
-    "romanian deadlift form"
+    "shoulder workout",
+    "front side rear delts",
+    "lateral raise form",
+    "rear delt exercise",
+    "beginner shoulder training"
   ],
   "hashtags": [
-    "LegDay",
-    "SquatForm",
-    "GymBeginner",
-    "FitnessIndia",
+    "ShoulderWorkout",
+    "DeltsTraining",
+    "GymEducation",
+    "FitnessNepal",
     "AbulKalamKinetix"
   ]
 }
