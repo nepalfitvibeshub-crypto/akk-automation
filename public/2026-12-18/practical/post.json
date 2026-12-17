@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-18",
+  "slot": "practical",
+  "status": "ready",
+  "issues": [],
+  "style": {
+    "palette": "forest_lime",
+    "bg": "solid",
+    "layout": "big_numbers"
+  },
+  "slides": [
+    "slide1.jpg"
+  ],
+  "post": {
+    "topic": "daily protein requirement for muscle gain",
+    "layout": "big_numbers",
+    "title": "Roz Kitna Protein Chahiye?",
+    "hook": "Strength training karne wale adults ke liye simple guide",
+    "items": [
+      {
+        "h": "1.4–2.0 g",
+        "d": "Roz per kg body weight: exercising adults ke liye research-based range."
+      },
+      {
+        "h": "84–120 g",
+        "d": "60 kg adult ke liye is range ka daily example. Zaroorat individual hoti hai."
+      },
+      {
+        "h": "~1.6 g/kg",
+        "d": "Ek meta-analysis mein average extra benefit ka breakpoint lagbhag 1.6 g/kg/day tha — magic rule nahi."
+      },
+      {
+        "h": "FOOD FIRST",
+        "d": "Dal, anda, doodh, dahi, soya, paneer ya chicken se daily target poora karne ki koshish karo."
+      }
+    ],
+    "takeaway": "Total daily protein + consistent training matter karta hai.",
+    "sources": [
+      "https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0177-8",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/"
+    ],
+    "title_seo": "Muscle Gain Ke Liye Roz Kitna Protein Chahiye? 1.4–2.0 g/kg Guide",
+    "caption_ig": "Muscle gain ke liye roz kitna protein chahiye? Strength training karne wale adults ke liye 1.4–2.0 g per kg body weight per day ek commonly cited evidence-based range hai. 60 kg ka example: lagbhag 84–120 g/day. Ek meta-analysis mein average extra benefit ka breakpoint ~1.6 g/kg/day ke aas-paas tha — lekin ye magic number ya har kisi ka fixed target nahi.\n\nApna body weight aur daily protein estimate comment karo. Is guide ko save karo.\n\n#MuscleGain #ProteinIntake #FitnessNutrition #DietTipsHindi #AbulKalamKinetix",
+    "caption_fb": "Muscle gain ke liye protein kitna? Strength training karne wale adults ke liye 1.4–2.0 g per kg body weight per day ek commonly cited research range hai. 60 kg ka example 84–120 g/day hota hai. Meta-analysis mein average extra benefit ka breakpoint lagbhag 1.6 g/kg/day dikha, par individual need, training aur total diet matter karte hain. Ye medical prescription nahi.\n\nProtein ke liye dal, anda, doodh, dahi, soya, paneer ya chicken jaise foods choose kar sakte ho. Apna weight aur protein estimate comment karo; post ko gym partner ke saath share karo.\n\nABUL KALAM KINETIX — Train Smart. Eat Smart. Stay Disciplined.",
+    "keywords": [
+      "muscle gain ke liye roz kitna protein chahiye",
+      "protein per kg body weight Hindi",
+      "daily protein requirement for gym beginners",
+      "60 kg body weight protein requirement",
+      "Indian and Nepali budget protein foods",
+      "evidence based protein intake muscle building"
+    ],
+    "hashtags": [
+      "MuscleGain",
+      "ProteinIntake",
+      "FitnessNutrition",
+      "DietTipsHindi",
+      "AbulKalamKinetix"
+    ]
+  }
+}

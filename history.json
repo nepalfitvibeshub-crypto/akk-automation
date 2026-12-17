@@ -86,5 +86,18 @@
   },
   "status": "ready",
   "photos": []
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "practical",
+  "topic": "daily protein requirement for muscle gain",
+  "headline": "Roz Kitna Protein Chahiye?",
+  "style": {
+   "palette": "forest_lime",
+   "bg": "solid",
+   "layout": "big_numbers"
+  },
+  "status": "ready",
+  "photos": []
  }
 ]
